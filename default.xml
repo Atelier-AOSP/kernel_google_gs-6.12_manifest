@@ -4,6 +4,10 @@
            fetch=".."
            review="review.lineageos.org" />
 
+  <remote  name="atelier"
+           fetch="https://github.com/Atelier-AOSP"
+           revision="refs/heads/cp4a" />
+
   <remote  name="aosp"
            fetch="https://android.googlesource.com"
            review="android-review.googlesource.com"
@@ -32,7 +36,7 @@
   <project path="external/bazelbuild-rules_shell" name="platform/external/bazelbuild-rules_shell" remote="aosp" />
   <project path="external/bionic" name="platform/bionic" remote="aosp" revision="main-kernel" />
   <project path="external/lz4" name="platform/external/lz4" remote="aosp" />
-  <project path="external/nanopb-c" name="LineageOS/android_external_nanopb-c-upstream" />
+  <project path="external/nanopb-c" name="LineageOS/android_external_nanopb-c-upstream" revision="refs/changes/11/522311/1" />
   <project path="external/pigz" name="platform/external/pigz" remote="aosp" />
   <project path="external/python/absl-py" name="platform/external/python/absl-py" remote="aosp" />
   <project path="external/toybox" name="platform/external/toybox" remote="aosp" />
@@ -47,9 +51,9 @@
   <project path="prebuilts/rust" name="platform/prebuilts/rust" clone-depth="1" remote="aosp" />
   <project path="tools/mkbootimg" name="platform/system/tools/mkbootimg" remote="aosp" />
 
-  <project path="manifest" name="LineageOS/android_kernel_google_gs-6.12_manifest" />
-  <project path="prebuilts/gki" name="LineageOS/android_kernel_google_gs-6.12_prebuilts_gki" clone-depth="1" />
-  <project path="private/devices" name="LineageOS/android_kernel_google_gs-6.12_devices">
+  <project path="manifest" name="kernel_google_gs-6.12_manifest" remote="atelier" />
+  <project path="prebuilts/gki" name="LineageOS/android_kernel_google_gs-6.12_prebuilts_gki" clone-depth="1" revision="refs/changes/14/522314/1" />
+  <project path="private/devices" name="kernel_google_gs-6.12_devices" remote="atelier">
     <linkfile dest="AGENTS.md" src="google/common/workspace/root.AGENTS.md" />
     <linkfile dest="MODULE.bazel" src="google/common/workspace/root.MODULE.bazel" />
     <linkfile dest="common/BUILD.bazel" src="google/common/workspace/common.BUILD.bazel" />
@@ -76,5 +80,5 @@
     <linkfile dest="build_spacecraft.sh" src="google/spacecraft/build_spacecraft.sh" />
     <linkfile dest="build_yogi.sh" src="google/yogi/build_yogi.sh" />
   </project>
-  <project path="private/google-modules" name="LineageOS/android_kernel_google_gs-6.12_google-modules" />
+  <project path="private/google-modules" name="kernel_google_gs-6.12_google-modules" remote="atelier" />
 </manifest>
